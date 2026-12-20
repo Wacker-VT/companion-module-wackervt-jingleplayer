@@ -1,0 +1,28 @@
+{
+  "$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
+  "type": "connection",
+  "id": "wackervt-jingleplayer",
+  "name": "wackervt-jingleplayer",
+  "shortname": "jingleplayer",
+  "description": "Control the Wacker-VT Jingle Player (jingle buttons and background music list player)",
+  "version": "0.0.0",
+  "license": "MIT",
+  "repository": "git+https://github.com/Wacker-VT/companion-module-wackervt-jingleplayer.git",
+  "bugs": "https://github.com/Wacker-VT/companion-module-wackervt-jingleplayer/issues",
+  "maintainers": [
+    {
+      "name": "Stefan Wacker",
+      "email": "stefan@wacker-vt.de"
+    }
+  ],
+  "legacyIds": [],
+  "runtime": {
+    "type": "node22",
+    "api": "nodejs-ipc",
+    "apiVersion": "0.0.0",
+    "entrypoint": "../dist/main.js"
+  },
+  "manufacturer": "Wacker-VT",
+  "products": ["Jingle Player"],
+  "keywords": ["audio", "jingle", "playlist", "soundboard"]
+}
