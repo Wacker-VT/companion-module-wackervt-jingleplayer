@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+- Publication: placeholders filled (repository, issues, maintainer), GitHub Actions release workflow (fixed file names `companion-module-wackervt-jingleplayer.tgz`, `SHA256SUMS.txt`), `THIRD-PARTY-LICENSES.txt`, bilingual README with license and liability section.
+- No functional changes. Fits Jingle Player 0.11.0 or newer; the public player release (GPLv3, with ASIO output) is the intended counterpart.
+
 ## 0.2.0
 - New actions (player 0.10.4 or newer): **List player: select track (does not play)** (`PLAYLIST PICK`), **jump to position (seconds)** (`PLAYLIST SEEK`) and **jump forward/back (seconds)**.
 - New feedbacks: **crossfade in progress** and **track is selected / queued next** (player 0.11.0 for the crossfade).

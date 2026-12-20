@@ -1,0 +1,8 @@
+THIRD-PARTY-LICENSES
+companion-module-wackervt-jingleplayer (MIT, see LICENSE)
+
+Runtime dependency: @companion-module/base (MIT, Bitfocus AS) and its own dependencies.
+The full license texts are generated from the installed packages during the release build
+(node scripts/gen-third-party.mjs) and attached to the release as THIRD-PARTY-LICENSES.txt.
+Laufzeit-Abhaengigkeit: @companion-module/base (MIT, Bitfocus AS) samt eigener Abhaengigkeiten.
+Die vollstaendigen Lizenztexte werden beim Release-Build aus den installierten Paketen erzeugt.
