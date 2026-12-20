@@ -30,6 +30,8 @@ Dieses Modul steht unter der **MIT-Lizenz** (Datei `LICENSE`). Der Jingle Player
 Die Software ist kostenlos und befindet sich in Entwicklung. Sie ist nicht für sicherheitskritische Anwendungen vorgesehen. Bitte vor jedem Einsatz ausführlich testen. Die Haftung ist auf Vorsatz und grobe Fahrlässigkeit sowie auf Schäden an Leben, Körper und Gesundheit und auf zwingende gesetzliche Fälle beschränkt. Für die abgespielten Inhalte, auch urheberrechtlich (zum Beispiel GEMA-pflichtige Musik), sind die Nutzer selbst verantwortlich. Es werden keine Audioinhalte Dritter mitgeliefert.
 Lizenzen der Abhängigkeiten: `THIRD-PARTY-LICENSES.txt` (beim Release erzeugt, liegt dem Release bei).
 
+ASIO is a registered trademark of Steinberg Media Technologies GmbH.
+
 Wartung: Stefan Wacker, stefan@wacker-vt.de · Hersteller: Wacker-VT
 
 ---
@@ -63,5 +65,7 @@ yarn package
 This module is licensed under the **MIT License** (file `LICENSE`). The Jingle Player itself is a separate program under the **GPLv3**; the module only talks to it over TCP.
 The software is free of charge and still in development. It is not intended for safety-critical use. Please test thoroughly before every use. Liability is limited to intent and gross negligence, to injury to life, body or health, and to cases required by mandatory law. Users are responsible for the content they play, including copyright (for example music subject to licensing fees). No third-party audio content is included.
 Licenses of dependencies: `THIRD-PARTY-LICENSES.txt` (generated at release time, attached to the release).
+
+ASIO is a registered trademark of Steinberg Media Technologies GmbH.
 
 Maintainer: Stefan Wacker, stefan@wacker-vt.de · Manufacturer: Wacker-VT
