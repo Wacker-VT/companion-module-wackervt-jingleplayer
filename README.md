@@ -17,7 +17,7 @@ Das Modul ist (noch) nicht im offiziellen Bitfocus-Verzeichnis; die Installation
 - Aktionen, Rückmeldungen (Feedbacks) und Variablen: siehe `companion/HELP.md`.
 
 ## Kompatibilität
-Modul 0.2.1 passt zum Jingle Player ab **0.11.0**; Gegenstück ist die öffentliche Player-Version (GPLv3, mit ASIO-Ausgabe): https://github.com/Wacker-VT/Wacker-VT-Jingleplayer. Gebaut gegen Companion 5.1, Modul-API 2.2 (`@companion-module/base` 2.0.4), Node 22. Eine Mindestversion von Companion wird nicht vorgeschrieben.
+Modul 0.2.1 passt zum Jingle Player ab **0.11.0**; Gegenstück ist die öffentliche Player-Version (GPLv3, mit ASIO®-Ausgabe): https://github.com/Wacker-VT/Wacker-VT-Jingleplayer. Gebaut gegen Companion 5.1, Modul-API 2.2 (`@companion-module/base` 2.0.4), Node 22. Eine Mindestversion von Companion wird nicht vorgeschrieben.
 
 ## Selbst bauen
 ```
@@ -29,6 +29,8 @@ yarn package
 Dieses Modul steht unter der **MIT-Lizenz** (Datei `LICENSE`). Der Jingle Player selbst ist ein eigenes Programm unter der **GPLv3**; das Modul spricht nur per TCP mit ihm.
 Die Software ist kostenlos und befindet sich in Entwicklung. Sie ist nicht für sicherheitskritische Anwendungen vorgesehen. Bitte vor jedem Einsatz ausführlich testen. Die Haftung ist auf Vorsatz und grobe Fahrlässigkeit sowie auf Schäden an Leben, Körper und Gesundheit und auf zwingende gesetzliche Fälle beschränkt. Für die abgespielten Inhalte, auch urheberrechtlich (zum Beispiel GEMA-pflichtige Musik), sind die Nutzer selbst verantwortlich. Es werden keine Audioinhalte Dritter mitgeliefert.
 Lizenzen der Abhängigkeiten: `THIRD-PARTY-LICENSES.txt` (beim Release erzeugt, liegt dem Release bei).
+
+<img src="https://raw.githubusercontent.com/Wacker-VT/Wacker-VT-Jingleplayer/main/assets/asio-compatible-logo.png" alt="ASIO Compatible" width="70"/>
 
 ASIO is a registered trademark of Steinberg Media Technologies GmbH.
 
@@ -53,7 +55,7 @@ The module is not (yet) in the official Bitfocus directory; install it from the 
 - Actions, feedbacks and variables: see `companion/HELP.md`.
 
 ### Compatibility
-Module 0.2.1 fits Jingle Player **0.11.0 or newer**; the intended counterpart is the public player release (GPLv3, with ASIO output): https://github.com/Wacker-VT/Wacker-VT-Jingleplayer. Built against Companion 5.1, module API 2.2 (`@companion-module/base` 2.0.4), Node 22. No minimum Companion version is required.
+Module 0.2.1 fits Jingle Player **0.11.0 or newer**; the intended counterpart is the public player release (GPLv3, with ASIO® output): https://github.com/Wacker-VT/Wacker-VT-Jingleplayer. Built against Companion 5.1, module API 2.2 (`@companion-module/base` 2.0.4), Node 22. No minimum Companion version is required.
 
 ### Build
 ```
@@ -65,6 +67,8 @@ yarn package
 This module is licensed under the **MIT License** (file `LICENSE`). The Jingle Player itself is a separate program under the **GPLv3**; the module only talks to it over TCP.
 The software is free of charge and still in development. It is not intended for safety-critical use. Please test thoroughly before every use. Liability is limited to intent and gross negligence, to injury to life, body or health, and to cases required by mandatory law. Users are responsible for the content they play, including copyright (for example music subject to licensing fees). No third-party audio content is included.
 Licenses of dependencies: `THIRD-PARTY-LICENSES.txt` (generated at release time, attached to the release).
+
+<img src="https://raw.githubusercontent.com/Wacker-VT/Wacker-VT-Jingleplayer/main/assets/asio-compatible-logo.png" alt="ASIO Compatible" width="70"/>
 
 ASIO is a registered trademark of Steinberg Media Technologies GmbH.
 
