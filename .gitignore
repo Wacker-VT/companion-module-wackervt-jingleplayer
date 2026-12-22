@@ -3,3 +3,4 @@ dist/
 package.tgz
 *.tgz
 .yarn/
+pkg/
