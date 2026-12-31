@@ -5,7 +5,7 @@
 Bitfocus-Companion-Modul für den **Wacker-VT Jingle Player** (Modulversion 0.2.1).
 
 ## Installation
-1. Auf der Release-Seite die Datei `companion-module-wackervt-jingleplayer.tgz` herunterladen: https://github.com/Wacker-VT/companion-module-wackervt-jingleplayer/releases/latest (die Prüfsumme steht in `SHA256SUMS.txt`).
+1. Auf der Release-Seite die Datei `companion-module-wackervt-jingleplayer_vX.Y.Z.tgz` herunterladen: https://github.com/Wacker-VT/companion-module-wackervt-jingleplayer/releases/latest (die Prüfsumme steht in `SHA256SUMS.txt`).
 2. In Companion: **Modules → Import module package** und die `.tgz` auswählen.
 3. **Connections → Add connection → „Wacker-VT: Jingle Player“**, die **IP-Adresse des Rechners mit dem Player** eintragen, Port **61012** (Standard).
 
@@ -43,7 +43,7 @@ Wartung: Stefan Wacker, stefan@wacker-vt.de · Hersteller: Wacker-VT
 Bitfocus Companion module for the **Wacker-VT Jingle Player** (module version 0.2.1).
 
 ### Installation
-1. Download `companion-module-wackervt-jingleplayer.tgz` from the latest release: https://github.com/Wacker-VT/companion-module-wackervt-jingleplayer/releases/latest (checksum in `SHA256SUMS.txt`).
+1. Download `companion-module-wackervt-jingleplayer_vX.Y.Z.tgz` from the latest release: https://github.com/Wacker-VT/companion-module-wackervt-jingleplayer/releases/latest (checksum in `SHA256SUMS.txt`).
 2. In Companion: **Modules → Import module package** and select the `.tgz`.
 3. **Connections → Add connection → "Wacker-VT: Jingle Player"**, enter the **IP address of the computer running the player**, port **61012** (default).
 

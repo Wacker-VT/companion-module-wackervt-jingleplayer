@@ -44,19 +44,21 @@ jobs:
       - name: Paket bauen
         run: yarn package
 
-      - name: Feste Dateinamen und Pruefsumme
+      - name: Dateiname mit Versionsnummer und Pruefsumme
         run: |
           ls -la *.tgz
-          mv ./*.tgz companion-module-wackervt-jingleplayer.tgz
-          sha256sum companion-module-wackervt-jingleplayer.tgz > SHA256SUMS.txt
+          NAME="companion-module-wackervt-jingleplayer_v$(node -p "require('./package.json').version").tgz"
+          mv ./*.tgz "$NAME"
+          sha256sum "$NAME" > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
       - name: An das Release haengen
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
+          fail_on_unmatched_files: true
           files: |
-            companion-module-wackervt-jingleplayer.tgz
+            companion-module-wackervt-jingleplayer_v*.tgz
             SHA256SUMS.txt
             THIRD-PARTY-LICENSES.txt
 
@@ -66,5 +68,5 @@ jobs:
         with:
           name: package
           path: |
-            companion-module-wackervt-jingleplayer.tgz
+            companion-module-wackervt-jingleplayer_v*.tgz
             SHA256SUMS.txt
