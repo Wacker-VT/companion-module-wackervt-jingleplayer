@@ -13,7 +13,7 @@ Das Modul ist (noch) nicht im offiziellen Bitfocus-Verzeichnis; die Installation
 
 ## Funktionen
 - Verbindung per TCP, Tasten werden automatisch erkannt.
-- Presets für jede Taste (nach Bank), Panic, Stop all jingles, Master-Lautstärke, Bankwechsel, Listen-Player.
+- Presets für jede Taste (nach Bank), Panic, Stop all jingles, Master-Lautstärke, Bankwechsel, Playlist.
 - Aktionen, Rückmeldungen (Feedbacks) und Variablen: siehe `companion/HELP.md`.
 
 ## Kompatibilität
@@ -51,7 +51,7 @@ The module is not (yet) in the official Bitfocus directory; install it from the 
 
 ### Features
 - TCP connection, buttons are discovered automatically.
-- Presets for every button (by bank), panic, stop all jingles, master volume, bank switching, list player.
+- Presets for every button (by bank), panic, stop all jingles, master volume, bank switching, playlist.
 - Actions, feedbacks and variables: see `companion/HELP.md`.
 
 ### Compatibility

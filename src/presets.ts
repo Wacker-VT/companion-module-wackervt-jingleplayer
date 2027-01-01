@@ -77,16 +77,16 @@ export function buildPresets(label: string, buttons: ButtonInfo[], st: StateInfo
 	add('ctl_master', {
 		type: 'simple',
 		name: 'Master volume display',
-		style: { text: `MASTER\\n${v('master')}%`, size: '14', color: COLOR.white, bgcolor: COLOR.navy },
+		style: { text: `MASTER\\n${v('master_db')} dB`, size: '14', color: COLOR.white, bgcolor: COLOR.navy },
 		steps: [{ down: [], up: [] }],
 		feedbacks: [],
 	})
-	for (const d of [5, -5]) {
-		add(`ctl_master_${d > 0 ? 'up' : 'down'}`, {
+	for (const d of [1, -1, 3, -3]) {
+		add(`ctl_master_${d > 0 ? 'up' : 'down'}_${Math.abs(d)}`, {
 			type: 'simple',
-			name: `Master ${d > 0 ? '+' : '-'}5`,
-			style: { text: `MASTER\\n${d > 0 ? '+' : '-'}5`, size: '14', color: COLOR.white, bgcolor: COLOR.navy },
-			steps: [{ down: [{ actionId: 'master_step', options: { step: d } }], up: [] }],
+			name: `Master ${d > 0 ? '+' : ''}${d} dB`,
+			style: { text: `MASTER\\n${d > 0 ? '+' : ''}${d} dB`, size: '14', color: COLOR.white, bgcolor: COLOR.navy },
+			steps: [{ down: [{ actionId: 'master_step', options: { db: d } }], up: [] }],
 			feedbacks: [],
 		})
 	}
@@ -116,7 +116,7 @@ export function buildPresets(label: string, buttons: ButtonInfo[], st: StateInfo
 		definitions: [{ id: 'banks_switch', type: 'simple', name: 'Switch bank', presets: bankIds }],
 	})
 
-	// ---- Listen-Player ----
+	// ---- Playlist ----
 	const pl: string[] = []
 	const addPl = (id: string, p: CompanionPresetDefinitions[string]): void => {
 		presets[id] = p
@@ -124,7 +124,7 @@ export function buildPresets(label: string, buttons: ButtonInfo[], st: StateInfo
 	}
 	addPl('pl_toggle', {
 		type: 'simple',
-		name: 'List player play/pause',
+		name: 'Playlist play/pause',
 		style: { text: `PLAY\\n${v('pl_state')}`, size: '14', color: COLOR.white, bgcolor: combineRgb(60, 60, 60) },
 		steps: [{ down: [{ actionId: 'pl_toggle', options: {} }], up: [] }],
 		feedbacks: [
@@ -134,49 +134,49 @@ export function buildPresets(label: string, buttons: ButtonInfo[], st: StateInfo
 	})
 	addPl('pl_stop', {
 		type: 'simple',
-		name: 'List player stop',
+		name: 'Playlist stop',
 		style: { text: 'STOP', size: '18', color: COLOR.white, bgcolor: combineRgb(60, 60, 60) },
 		steps: [{ down: [{ actionId: 'pl_stop', options: {} }], up: [] }],
 		feedbacks: [],
 	})
 	addPl('pl_prev', {
 		type: 'simple',
-		name: 'List player previous',
+		name: 'Playlist previous',
 		style: { text: '<< PREV', size: '14', color: COLOR.white, bgcolor: combineRgb(60, 60, 60) },
 		steps: [{ down: [{ actionId: 'pl_prev', options: {} }], up: [] }],
 		feedbacks: [],
 	})
 	addPl('pl_next', {
 		type: 'simple',
-		name: 'List player next',
+		name: 'Playlist next',
 		style: { text: 'NEXT >>', size: '14', color: COLOR.white, bgcolor: combineRgb(60, 60, 60) },
 		steps: [{ down: [{ actionId: 'pl_next', options: {} }], up: [] }],
 		feedbacks: [],
 	})
 	addPl('pl_info', {
 		type: 'simple',
-		name: 'List player current track',
+		name: 'Playlist current track',
 		style: { text: `${v('pl_track')}\\n${v('pl_remaining')}`, size: '14', color: COLOR.white, bgcolor: COLOR.navy },
 		steps: [{ down: [], up: [] }],
 		feedbacks: [{ feedbackId: 'pl_crossfading', options: {}, style: { bgcolor: COLOR.orange, color: COLOR.black } }],
 	})
 	addPl('pl_single', {
 		type: 'simple',
-		name: 'List player single mode',
+		name: 'Playlist single mode',
 		style: { text: 'SINGLE\\nMODE', size: '14', color: COLOR.white, bgcolor: combineRgb(60, 60, 60) },
 		steps: [{ down: [{ actionId: 'pl_mode', options: { mode: 'TOGGLE' } }], up: [] }],
 		feedbacks: [{ feedbackId: 'pl_flag', options: { flag: 'single' }, style: { bgcolor: COLOR.orange, color: COLOR.black } }],
 	})
 	addPl('pl_shuffle', {
 		type: 'simple',
-		name: 'List player shuffle',
+		name: 'Playlist shuffle',
 		style: { text: 'SHUFFLE', size: '14', color: COLOR.white, bgcolor: combineRgb(60, 60, 60) },
 		steps: [{ down: [{ actionId: 'pl_shuffle', options: { mode: 'TOGGLE' } }], up: [] }],
 		feedbacks: [{ feedbackId: 'pl_flag', options: { flag: 'shuffle' }, style: { bgcolor: COLOR.orange, color: COLOR.black } }],
 	})
 	addPl('pl_repeat', {
 		type: 'simple',
-		name: 'List player repeat',
+		name: 'Playlist repeat',
 		style: { text: `REPEAT\\n${v('pl_repeat')}`, size: '14', color: COLOR.white, bgcolor: combineRgb(60, 60, 60) },
 		steps: [{ down: [{ actionId: 'pl_repeat', options: { mode: 'cycle' } }], up: [] }],
 		feedbacks: [
@@ -186,23 +186,23 @@ export function buildPresets(label: string, buttons: ButtonInfo[], st: StateInfo
 	})
 	addPl('pl_vol_display', {
 		type: 'simple',
-		name: 'List player volume display',
-		style: { text: `MUSIC\\n${v('pl_volume')}%`, size: '14', color: COLOR.white, bgcolor: COLOR.navy },
+		name: 'Playlist volume display',
+		style: { text: `PLAYLIST\\n${v('pl_volume_db')} dB`, size: '14', color: COLOR.white, bgcolor: COLOR.navy },
 		steps: [{ down: [], up: [] }],
 		feedbacks: [{ feedbackId: 'pl_flag', options: { flag: 'ducked' }, style: { bgcolor: COLOR.orange, color: COLOR.black } }],
 	})
-	for (const d of [5, -5]) {
-		addPl(`pl_vol_${d > 0 ? 'up' : 'down'}`, {
+	for (const d of [1, -1, 3, -3]) {
+		addPl(`pl_vol_${d > 0 ? 'up' : 'down'}_${Math.abs(d)}`, {
 			type: 'simple',
-			name: `List player volume ${d > 0 ? '+' : '-'}5`,
-			style: { text: `MUSIC\\n${d > 0 ? '+' : '-'}5`, size: '14', color: COLOR.white, bgcolor: COLOR.navy },
-			steps: [{ down: [{ actionId: 'pl_volume_step', options: { step: d } }], up: [] }],
+			name: `Playlist volume ${d > 0 ? '+' : ''}${d} dB`,
+			style: { text: `PLAYLIST\\n${d > 0 ? '+' : ''}${d} dB`, size: '14', color: COLOR.white, bgcolor: COLOR.navy },
+			steps: [{ down: [{ actionId: 'pl_volume_step', options: { db: d } }], up: [] }],
 			feedbacks: [],
 		})
 	}
 	structure.push({
 		id: 'list_player',
-		name: 'List player',
+		name: 'Playlist',
 		definitions: [{ id: 'list_player_main', type: 'simple', name: 'Background music', presets: pl }],
 	})
 	return { structure, presets }

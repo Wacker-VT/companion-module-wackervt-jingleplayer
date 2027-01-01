@@ -4,7 +4,7 @@
   "id": "wackervt-jingleplayer",
   "name": "wackervt-jingleplayer",
   "shortname": "jingleplayer",
-  "description": "Control the Wacker-VT Jingle Player (jingle buttons and background music list player)",
+  "description": "Control the Wacker-VT Jingle Player (jingle buttons and background music playlist)",
   "version": "0.0.0",
   "license": "MIT",
   "repository": "git+https://github.com/Wacker-VT/companion-module-wackervt-jingleplayer.git",

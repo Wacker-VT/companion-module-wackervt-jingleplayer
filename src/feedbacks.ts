@@ -68,7 +68,7 @@ export function getFeedbacks(m: ModuleApi): CompanionFeedbackDefinitions {
 		},
 		pl_state: {
 			type: 'boolean',
-			name: 'List player: state',
+			name: 'Playlist: state',
 			defaultStyle: { bgcolor: COLOR.green, color: COLOR.white },
 			options: [
 				{
@@ -88,7 +88,7 @@ export function getFeedbacks(m: ModuleApi): CompanionFeedbackDefinitions {
 		},
 		pl_flag: {
 			type: 'boolean',
-			name: 'List player: option active',
+			name: 'Playlist: option active',
 			defaultStyle: { bgcolor: COLOR.orange, color: COLOR.black },
 			options: [
 				{
@@ -126,21 +126,21 @@ export function getFeedbacks(m: ModuleApi): CompanionFeedbackDefinitions {
 		},
 		pl_crossfading: {
 			type: 'boolean',
-			name: 'List player: crossfade in progress (player 0.11.0+)',
+			name: 'Playlist: crossfade in progress (player 0.11.0+)',
 			defaultStyle: { bgcolor: COLOR.orange, color: COLOR.black },
 			options: [],
 			callback: () => (m.st.player.outgoing?.length ?? 0) > 0,
 		},
 		pl_track_next: {
 			type: 'boolean',
-			name: 'List player: track is selected / queued next',
+			name: 'Playlist: track is selected / queued next',
 			defaultStyle: { bgcolor: COLOR.orange, color: COLOR.black },
 			options: [{ id: 'track', type: 'number', label: 'Track number', min: 1, max: 9999, default: 1 }],
 			callback: (fb) => m.st.player.next === Number(fb.options.track),
 		},
 		pl_track: {
 			type: 'boolean',
-			name: 'List player: track is current',
+			name: 'Playlist: track is current',
 			defaultStyle: { bgcolor: COLOR.green, color: COLOR.white },
 			options: [{ id: 'track', type: 'number', label: 'Track number', min: 1, max: 9999, default: 1 }],
 			callback: (fb) => m.st.player.index === Number(fb.options.track) && m.st.player.state !== 'stopped',

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2
+- **Volume in dB:** master and playlist volume actions (set / step) now use dB (0 to -60, -60 = mute). Existing actions are converted automatically: "set" keeps its loudness, 5 % steps become 1 dB steps.
+- New variables `master_db` and `pl_volume_db`. `master` and `pl_volume` still give the level in percent.
+- Presets: volume display in dB, steps of 1 and 3 dB.
+- "List player" is now called **Playlist**. Action, feedback and variable IDs are unchanged.
+- dB commands need Jingle Player 0.16.0 or newer. With older players the module converts to percent.
+
 ## 0.2.1
 - Publication: placeholders filled (repository, issues, maintainer), GitHub Actions release workflow (fixed file names `companion-module-wackervt-jingleplayer.tgz`, `SHA256SUMS.txt`), `THIRD-PARTY-LICENSES.txt`, bilingual README with license and liability section.
 - No functional changes. Fits Jingle Player 0.11.0 or newer; the public player release (GPLv3, with ASIO output) is the intended counterpart.

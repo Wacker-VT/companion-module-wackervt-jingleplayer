@@ -1,5 +1,6 @@
 import type { CompanionActionDefinitions, DropdownChoice } from '@companion-module/base'
 import type { ButtonInfo, StateInfo } from './protocol.js'
+import { MIN_DB, readDb, setCommand, stepDb } from './volume.js'
 
 export interface ModuleApi {
 	send(line: string): void
@@ -15,10 +16,6 @@ export function buttonChoices(buttons: ButtonInfo[]): DropdownChoice[] {
 function secs(v: unknown): string {
 	const s = String(v ?? '').trim().replace(',', '.')
 	return /^\d+(\.\d+)?$/.test(s) ? s : ''
-}
-
-function clamp(n: number, lo: number, hi: number): number {
-	return Math.min(hi, Math.max(lo, Math.round(n)))
 }
 
 export function getActions(m: ModuleApi): CompanionActionDefinitions {
@@ -41,6 +38,19 @@ export function getActions(m: ModuleApi): CompanionActionDefinitions {
 	}
 	const ref = (v: unknown): string => String(v ?? '').trim()
 
+	type Vol = { db: number | null; native: boolean }
+	const masterDb = (): Vol => readDb(m.st.masterDb, m.st.master)
+	const playlistDb = (): Vol => readDb(m.st.player.volumeDb, m.st.player.volume)
+	const setVol = (cmd: string, now: Vol, db: number): void => {
+		if (Number.isFinite(db)) m.send(setCommand(cmd, db <= MIN_DB ? null : Math.min(0, Math.round(db * 10) / 10), now.native))
+	}
+	// Der Player rechnet selbst weiter (STEP), damit schnelle Tastendruecke nicht verloren gehen
+	const stepVol = (cmd: string, now: Vol, d: number): void => {
+		if (!Number.isFinite(d) || d === 0) return
+		if (now.native) m.send(`${cmd} STEP ${d}dB`)
+		else m.send(setCommand(cmd, stepDb(now.db, d), false))
+	}
+
 	const withFade = (cmd: string) => async (e: { options: Record<string, unknown> }) => {
 		const r = ref(e.options.button)
 		if (!r) return
@@ -58,13 +68,13 @@ export function getActions(m: ModuleApi): CompanionActionDefinitions {
 		toggle: { name: 'Button: toggle start/stop', options: [btnOpt], callback: plain('TOGGLE') },
 		exit_loop: { name: 'Button: leave loop region', options: [btnOpt], callback: plain('EXIT') },
 		panic: {
-			name: 'Panic (stop everything immediately, incl. list player)',
+			name: 'Panic (stop everything immediately, incl. playlist)',
 			options: [],
 			callback: async () => m.send('PANIC'),
 		},
 		stop_all: {
 			name: 'Stop all jingles (fade out all jingle buttons)',
-			description: 'Fades out all jingle buttons; the list player keeps playing',
+			description: 'Fades out all jingle buttons; the playlist keeps playing',
 			options: [
 				{
 					id: 'fade',
@@ -80,14 +90,14 @@ export function getActions(m: ModuleApi): CompanionActionDefinitions {
 			},
 		},
 		master_set: {
-			name: 'Master volume: set',
-			options: [{ id: 'value', type: 'number', label: 'Volume (%)', min: 0, max: 100, default: 100, step: 1 }],
-			callback: async (e) => m.send(`MASTER ${clamp(Number(e.options.value), 0, 100)}`),
+			name: 'Master volume: set (dB)',
+			options: [{ id: 'db', type: 'number', label: 'Volume (dB, 0 = full, -60 = mute)', min: -60, max: 0, default: 0, step: 0.5 }],
+			callback: async (e) => setVol('MASTER', masterDb(), Number(e.options.db)),
 		},
 		master_step: {
-			name: 'Master volume: step',
-			options: [{ id: 'step', type: 'number', label: 'Change by (%, negative = quieter)', min: -100, max: 100, default: 5, step: 1 }],
-			callback: async (e) => m.send(`MASTER ${clamp(m.st.master + Number(e.options.step), 0, 100)}`),
+			name: 'Master volume: step (dB)',
+			options: [{ id: 'db', type: 'number', label: 'Change by (dB, negative = quieter)', min: -60, max: 60, default: 1, step: 0.5 }],
+			callback: async (e) => stepVol('MASTER', masterDb(), Number(e.options.db)),
 		},
 		bank: {
 			name: 'Switch bank',
@@ -106,7 +116,7 @@ export function getActions(m: ModuleApi): CompanionActionDefinitions {
 			},
 		},
 		pl_play: {
-			name: 'List player: play (single mode: next track)',
+			name: 'Playlist: play (single mode: next track)',
 			options: [{ id: 'track', type: 'textinput', label: 'Track number (empty = start/resume)', default: '', useVariables: true }],
 			callback: async (e) => {
 				const n = String(e.options.track ?? '').trim()
@@ -114,7 +124,7 @@ export function getActions(m: ModuleApi): CompanionActionDefinitions {
 			},
 		},
 		pl_pick: {
-			name: 'List player: select track (does not play)',
+			name: 'Playlist: select track (does not play)',
 			options: [{ id: 'track', type: 'textinput', label: 'Track number', default: '1', useVariables: true }],
 			callback: async (e) => {
 				const n = String(e.options.track ?? '').trim()
@@ -122,7 +132,7 @@ export function getActions(m: ModuleApi): CompanionActionDefinitions {
 			},
 		},
 		pl_seek: {
-			name: 'List player: jump to position (seconds)',
+			name: 'Playlist: jump to position (seconds)',
 			options: [{ id: 'sec', type: 'textinput', label: 'Position in seconds', default: '0', useVariables: true }],
 			callback: async (e) => {
 				const n = Number(String(e.options.sec ?? '').trim().replace(',', '.'))
@@ -130,7 +140,7 @@ export function getActions(m: ModuleApi): CompanionActionDefinitions {
 			},
 		},
 		pl_seek_rel: {
-			name: 'List player: jump forward/back (seconds)',
+			name: 'Playlist: jump forward/back (seconds)',
 			options: [{ id: 'delta', type: 'textinput', label: 'Seconds (negative = back)', default: '10', useVariables: true }],
 			callback: async (e) => {
 				const d = Number(String(e.options.delta ?? '').trim().replace(',', '.'))
@@ -138,13 +148,13 @@ export function getActions(m: ModuleApi): CompanionActionDefinitions {
 				if (Number.isFinite(d) && p.state !== 'stopped') m.send(`PLAYLIST SEEK ${Math.max(0, Math.round((p.pos + d) * 10) / 10)}`)
 			},
 		},
-		pl_pause: { name: 'List player: pause', options: [], callback: async () => m.send('PLAYLIST PAUSE') },
-		pl_toggle: { name: 'List player: play/pause', options: [], callback: async () => m.send('PLAYLIST TOGGLE') },
-		pl_stop: { name: 'List player: stop', options: [], callback: async () => m.send('PLAYLIST STOP') },
-		pl_next: { name: 'List player: next track', options: [], callback: async () => m.send('PLAYLIST NEXT') },
-		pl_prev: { name: 'List player: previous track', options: [], callback: async () => m.send('PLAYLIST PREV') },
+		pl_pause: { name: 'Playlist: pause', options: [], callback: async () => m.send('PLAYLIST PAUSE') },
+		pl_toggle: { name: 'Playlist: play/pause', options: [], callback: async () => m.send('PLAYLIST TOGGLE') },
+		pl_stop: { name: 'Playlist: stop', options: [], callback: async () => m.send('PLAYLIST STOP') },
+		pl_next: { name: 'Playlist: next track', options: [], callback: async () => m.send('PLAYLIST NEXT') },
+		pl_prev: { name: 'Playlist: previous track', options: [], callback: async () => m.send('PLAYLIST PREV') },
 		pl_select: {
-			name: 'List player: select playlist',
+			name: 'Playlist: select playlist',
 			options: [{ id: 'list', type: 'textinput', label: 'Playlist number or name', default: '1', useVariables: true }],
 			callback: async (e) => {
 				const v = String(e.options.list ?? '').trim()
@@ -152,17 +162,17 @@ export function getActions(m: ModuleApi): CompanionActionDefinitions {
 			},
 		},
 		pl_volume: {
-			name: 'List player: volume set',
-			options: [{ id: 'value', type: 'number', label: 'Volume (%)', min: 0, max: 100, default: 100, step: 1 }],
-			callback: async (e) => m.send(`PLAYLIST VOLUME ${clamp(Number(e.options.value), 0, 100)}`),
+			name: 'Playlist: volume set (dB)',
+			options: [{ id: 'db', type: 'number', label: 'Volume (dB, 0 = full, -60 = mute)', min: -60, max: 0, default: 0, step: 0.5 }],
+			callback: async (e) => setVol('PLAYLIST VOLUME', playlistDb(), Number(e.options.db)),
 		},
 		pl_volume_step: {
-			name: 'List player: volume step',
-			options: [{ id: 'step', type: 'number', label: 'Change by (%, negative = quieter)', min: -100, max: 100, default: 5, step: 1 }],
-			callback: async (e) => m.send(`PLAYLIST VOLUME ${clamp(m.st.player.volume + Number(e.options.step), 0, 100)}`),
+			name: 'Playlist: volume step (dB)',
+			options: [{ id: 'db', type: 'number', label: 'Change by (dB, negative = quieter)', min: -60, max: 60, default: 1, step: 0.5 }],
+			callback: async (e) => stepVol('PLAYLIST VOLUME', playlistDb(), Number(e.options.db)),
 		},
 		pl_repeat: {
-			name: 'List player: repeat',
+			name: 'Playlist: repeat',
 			options: [
 				{
 					id: 'mode',
@@ -187,7 +197,7 @@ export function getActions(m: ModuleApi): CompanionActionDefinitions {
 			},
 		},
 		pl_shuffle: {
-			name: 'List player: shuffle',
+			name: 'Playlist: shuffle',
 			options: [
 				{
 					id: 'mode',
@@ -205,7 +215,7 @@ export function getActions(m: ModuleApi): CompanionActionDefinitions {
 			callback: async (e) => m.send(`PLAYLIST SHUFFLE ${String(e.options.mode)}`),
 		},
 		pl_mode: {
-			name: 'List player: single mode',
+			name: 'Playlist: single mode',
 			options: [
 				{
 					id: 'mode',

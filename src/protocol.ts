@@ -35,6 +35,8 @@ export interface PlayerState {
 	pos: number
 	dur: number
 	volume: number
+	/** dB, null = mute (player 0.16.0+) */
+	volumeDb?: number | null
 	repeat: 'off' | 'all' | 'one'
 	shuffle: boolean
 	mode: 'continuous' | 'single'
@@ -49,6 +51,8 @@ export interface PlayerState {
 
 export interface StateInfo {
 	master: number
+	/** dB, null = mute (player 0.16.0+) */
+	masterDb?: number | null
 	bank: number // 0-basiert
 	audioReady: boolean
 	playing: PlayingInfo[]
